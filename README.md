@@ -8,7 +8,7 @@ Aklıma bu geldi: Bugün Reddit'te "Mind blown multiplication" (akıl almaz çar
 
 ## Ben nasıl kullanıyorum?
 
-1. Ben bu klasörde `python3 -m http.server 8000` çalıştırıyorum. Sonra `http://localhost:8000` açıyorum.
+1. Ben `index.html` dosyasına çift tıklıyorum; sayfa tarayıcıda açılıyor, sunucu gerekmiyor.
 2. Ben üstteki iki kutuya sayıları yazıyorum. Sonuç hemen yanında çıkıyor. **🎲 Rastgele** ile kendime soru da sorabiliyorum.
 3. Ben **Çizgi yöntemi** kartında **Adım** kaydırıcısıyla çizimi adım adım açıyorum: önce birinci sayının çizgileri, sonra ikincinin, sonra kesişim noktaları, sonra sütun sayıları, en son elde.
 4. Ben **Kafes yöntemi** kartında her kutudaki çarpımı ve aynı renkli çaprazların toplamını görüyorum.
@@ -26,6 +26,7 @@ Aklıma bu geldi: Bugün Reddit'te "Mind blown multiplication" (akıl almaz çar
 
 ## Ben içeride ne yaptım?
 
+- **Tek dosya:** `index.html` her şeyin içine gömülü olduğu tek bir dosya, çift tıklayınca açılsın diye (tarayıcılar dosyadan açılan sayfada ayrı JavaScript modül dosyasını yüklemiyor). Sayfanın iskeleti `sayfa.html`'de, stiller `style.css`'te, kod `core.mjs` ve `app.mjs`'te; `node yap.mjs` bunları birleştirip `index.html`'i üretiyor. Kaynaklardan birini değiştirirsem `node yap.mjs`'i yeniden çalıştırıyorum.
 Çizgi yönteminde önce düz bir ızgara kurdum: birinci sayının çizgileri yatay, ikincinin dikey. Sonra her şeyi **45° döndürdüm**. Döndürünce aynı basamağın kesişimleri tam aynı sütuna düşüyor, çünkü yeni yatay konum `(x + y) / √2` oluyor.
 
 İlk denememde demetler arası mesafeyi sabit 6 birim yapmıştım. Ama 9 rakamının 9 çizgisi 8 birim yer kaplıyor, yan demete taşıyordu. Şimdi mesafeyi en büyük rakama göre hesaplıyorum.
